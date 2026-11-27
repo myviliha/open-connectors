@@ -1,0 +1,88 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read Linear issues and their comment threads with context, and comment from ODIN after you approve.",
+  "sections": [
+    "tracking"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "linear",
+    "scopes": [
+      {
+        "name": "read",
+        "why": "read the issues and comments of your workspace"
+      },
+      {
+        "name": "comments:create",
+        "why": "post the comments you approve"
+      }
+    ]
+  },
+  "reads": [
+    "Issues and their comments in the teams you reach (read live)"
+  ],
+  "actions": [
+    {
+      "name": "search_issues",
+      "description": "Find issues by words, team or assignee",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "read_issue",
+      "description": "Read an issue with its comments",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue"
+        ]
+      }
+    },
+    {
+      "name": "comment_on_issue",
+      "description": "Comment on an issue",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "comment.created",
+    "issue.updated"
+  ]
+}

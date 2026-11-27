@@ -1,0 +1,17 @@
+[package]
+name = "odin-connectors-mcp"
+version = "0.1.0"
+description = "ODIN Open Connectors as an MCP server: one connector's actions as tools, over stdio"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+odin-connectors = { path = "../odin-connectors" }
+serde_json.workspace = true
+rmcp = { version = "=3.12.0", features = ["server", "transport-io", "elicitation"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std"] }

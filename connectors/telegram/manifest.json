@@ -1,0 +1,76 @@
+{
+  "id": "telegram",
+  "name": "Telegram",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Hear the messages people send your Telegram bot, with context, and reply from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "token",
+    "provider": "telegram",
+    "scopes": [
+      {
+        "name": "bot",
+        "why": "receive the messages sent to your bot and reply as it"
+      }
+    ]
+  },
+  "reads": [
+    "Messages sent to your bot, as they arrive (Telegram keeps no history for bots)"
+  ],
+  "actions": [
+    {
+      "name": "send_message",
+      "description": "Send a message in a chat",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "chat": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chat",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    },
+    {
+      "name": "reply_to_message",
+      "description": "Reply to a message",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "chat": {
+            "type": "string"
+          },
+          "message": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chat",
+          "message",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}

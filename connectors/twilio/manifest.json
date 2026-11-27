@@ -1,0 +1,67 @@
+{
+  "id": "twilio",
+  "name": "Twilio SMS",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read and answer the SMS and MMS of your Twilio number with their context, from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "token",
+    "provider": "twilio",
+    "scopes": [
+      {
+        "name": "messaging",
+        "why": "send SMS from your Twilio number and read the replies"
+      }
+    ]
+  },
+  "reads": [
+    "Messages sent to and from your Twilio number"
+  ],
+  "actions": [
+    {
+      "name": "list_messages",
+      "description": "List recent messages with a number",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "with": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "with"
+        ]
+      }
+    },
+    {
+      "name": "send_sms",
+      "description": "Send an SMS",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "sms.received"
+  ]
+}

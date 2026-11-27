@@ -1,0 +1,117 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read pull requests and issues with their context, and comment from ODIN after you approve.",
+  "sections": [
+    "code"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "github",
+    "scopes": [
+      {
+        "name": "repo",
+        "why": "read and comment on the pull requests and issues of the repositories you choose"
+      }
+    ]
+  },
+  "reads": [
+    "Pull requests, issues and their comments in the repositories you choose (read live)"
+  ],
+  "actions": [
+    {
+      "name": "list_pull_requests",
+      "description": "List the open pull requests of a repository",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository"
+        ]
+      }
+    },
+    {
+      "name": "read_pull_request",
+      "description": "Read a pull request with its description and comments",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repository",
+          "number"
+        ]
+      }
+    },
+    {
+      "name": "comment_on_pull_request",
+      "description": "Comment on a pull request",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    },
+    {
+      "name": "comment_on_issue",
+      "description": "Comment on an issue",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "comment.created",
+    "pull_request.opened"
+  ]
+}
