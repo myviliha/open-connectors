@@ -1,0 +1,65 @@
+{
+  "id": "messenger",
+  "name": "Facebook Messenger",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read and answer the messages sent to your Facebook Page with their context, from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "token",
+    "provider": "facebook",
+    "scopes": [
+      {
+        "name": "pages_messaging",
+        "why": "read and answer the messages sent to your Page"
+      },
+      {
+        "name": "pages_manage_metadata",
+        "why": "subscribe your Page to message notifications"
+      }
+    ]
+  },
+  "reads": [
+    "Messages sent to and from your Facebook Page"
+  ],
+  "actions": [
+    {
+      "name": "list_conversations",
+      "description": "List your Page's recent conversations",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Answer a person who wrote to your Page",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}

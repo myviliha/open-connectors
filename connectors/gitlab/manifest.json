@@ -1,0 +1,117 @@
+{
+  "id": "gitlab",
+  "name": "GitLab",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read merge requests and issues with their context, and comment from ODIN after you approve. Works with GitLab.com and your own GitLab.",
+  "sections": [
+    "code"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "gitlab",
+    "scopes": [
+      {
+        "name": "api",
+        "why": "read merge requests and issues and post the comments you approve"
+      }
+    ]
+  },
+  "reads": [
+    "Merge requests, issues and their comments in the projects you reach (read live)"
+  ],
+  "actions": [
+    {
+      "name": "list_merge_requests",
+      "description": "List the open merge requests of a project",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "read_merge_request",
+      "description": "Read a merge request with its description",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "iid": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project",
+          "iid"
+        ]
+      }
+    },
+    {
+      "name": "comment_on_merge_request",
+      "description": "Comment on a merge request",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "iid": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "iid",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    },
+    {
+      "name": "comment_on_issue",
+      "description": "Comment on an issue",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "iid": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "iid",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "comment.created",
+    "merge_request.opened"
+  ]
+}
