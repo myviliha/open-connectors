@@ -910,7 +910,7 @@ dependencies = [
 name = "odin-connector-kit"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "ed25519-dalek",
  "hmac",
  "serde",
@@ -923,7 +923,7 @@ dependencies = [
 name = "odin-connectors"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "odin-connector-kit",
  "reqwest",
  "serde_json",
