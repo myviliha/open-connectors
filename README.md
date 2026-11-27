@@ -9,7 +9,7 @@
 
 ### Open-source MCP connectors that let AI agents work in every tool your company uses, safely.
 
-Slack, Microsoft Teams, Gmail, Google Chat, WhatsApp Business, and the next one is yours.
+Slack, Microsoft Teams, Gmail, Google Chat, WhatsApp, Discord, Telegram, GitHub, GitLab, Linear, Notion, X, Messenger, Instagram, Twilio, Twitch, and the next one is yours.
 Written in Rust. Speaks the [Model Context Protocol](https://modelcontextprotocol.io). Works with Claude, ChatGPT, Codex, Cursor and any MCP client.
 
 [![CI](https://github.com/myviliha/open-connectors/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/myviliha/open-connectors/actions/workflows/ci.yml)
@@ -49,12 +49,22 @@ Anywhere else, you still get honest, minimal, auditable connectors.
 
 | Connector | Reads | Acts (after the person approves) | Status |
 |---|---|---|---|
-| [Slack](https://viliha.com/connectors/slack/) | channels and threads you can see | reply, post | in progress |
-| [Microsoft Teams](https://viliha.com/connectors/teams/) | your chats and channels | post | in progress |
-| [Gmail](https://viliha.com/connectors/gmail/) | messages and threads, only when you ask | reply, send | in progress |
-| [Google Chat](https://viliha.com/connectors/google-chat/) | the spaces you are in | post | in progress |
-| [WhatsApp Business](https://viliha.com/connectors/whatsapp-business/) | your business number's conversations | answer | in progress |
-| GitHub, GitLab, Linear, Notion | issues, merge requests, comments | comment | planned |
+| [Slack](https://viliha.com/connectors/slack/) | messages in the channels and conversations you can see (read live) | post message | in progress |
+| [Microsoft Teams](https://viliha.com/connectors/teams/) | your chats and the channels you are in (read live) | post message | in progress |
+| [Gmail](https://viliha.com/connectors/gmail/) | messages and threads in your mailbox (only when you ask, read live) | send reply, send mail | in progress |
+| [Google Chat](https://viliha.com/connectors/google-chat/) | messages in the spaces you are in (read live) | post message | in progress |
+| [WhatsApp Business](https://viliha.com/connectors/whatsapp-business/) | messages sent to and from your business number | send message | in progress |
+| [Discord](https://viliha.com/connectors/discord/) | messages in the channels the bot is allowed in (read live) | send message | in progress |
+| [Telegram](https://viliha.com/connectors/telegram/) | messages sent to your bot, as they arrive (Telegram keeps no history for bots) | send message, reply to message | in progress |
+| [GitHub](https://viliha.com/connectors/github/) | pull requests, issues and their comments in the repositories you choose (read live) | comment on pull request, comment on issue | in progress |
+| [GitLab](https://viliha.com/connectors/gitlab/) | merge requests, issues and their comments in the projects you reach (read live) | comment on merge request, comment on issue | in progress |
+| [Linear](https://viliha.com/connectors/linear/) | issues and their comments in the teams you reach (read live) | comment on issue | in progress |
+| [Notion](https://viliha.com/connectors/notion/) | pages and comments you share with the connection (read live) | comment on page | in progress |
+| [X](https://viliha.com/connectors/x/) | posts that mention you and your direct messages (read live) | reply to post, send direct message | in progress |
+| [Facebook Messenger](https://viliha.com/connectors/messenger/) | messages sent to and from your Facebook Page | send message | in progress |
+| [Instagram Direct](https://viliha.com/connectors/instagram/) | direct messages sent to and from your business account | send message | in progress |
+| [Twilio SMS](https://viliha.com/connectors/twilio/) | messages sent to and from your Twilio number | send sms | in progress |
+| [Twitch](https://viliha.com/connectors/twitch/) | chat messages in the channels you choose, as they arrive | send chat message | in progress |
 
 Every connector has a `manifest.json` in [`connectors/`](connectors). Read one: it is the clearest description of what a
 connector can and cannot do.
@@ -88,8 +98,8 @@ assert!(problems.is_empty(), "{problems:?}");
 let genuine = webhook::slack(signing_secret, timestamp, body, signature, now, 300);
 ```
 
-Signature checks for Slack, GitHub and Meta (`X-Hub-Signature-256`), the Meta webhook handshake, Notion and
-[Standard Webhooks](https://www.standardwebhooks.com) are built in and tested.
+Signature checks for Slack, Discord (Ed25519), Telegram, Twilio, Twitch, X (with its CRC challenge), Linear, GitHub, GitLab,
+Notion, Meta (WhatsApp, Messenger, Instagram) and [Standard Webhooks](https://www.standardwebhooks.com) are built in and tested.
 
 ## Build a connector in an afternoon
 

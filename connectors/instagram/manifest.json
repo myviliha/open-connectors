@@ -1,0 +1,65 @@
+{
+  "id": "instagram",
+  "name": "Instagram Direct",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read and answer your Instagram business account's direct messages with their context, from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "instagram",
+    "scopes": [
+      {
+        "name": "instagram_business_basic",
+        "why": "know which account the messages are for"
+      },
+      {
+        "name": "instagram_business_manage_messages",
+        "why": "read and answer your account's direct messages"
+      }
+    ]
+  },
+  "reads": [
+    "Direct messages sent to and from your business account"
+  ],
+  "actions": [
+    {
+      "name": "list_conversations",
+      "description": "List recent direct message conversations",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Answer a person who wrote to your account",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}

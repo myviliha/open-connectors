@@ -1,0 +1,91 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read Notion pages and their comment discussions with context, and comment from ODIN after you approve.",
+  "sections": [
+    "documents"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "notion",
+    "scopes": [
+      {
+        "name": "read_content",
+        "why": "read the pages you share with the connection"
+      },
+      {
+        "name": "read_comments",
+        "why": "read the discussions on those pages"
+      },
+      {
+        "name": "insert_comments",
+        "why": "post the comments you approve"
+      }
+    ]
+  },
+  "reads": [
+    "Pages and comments you share with the connection (read live)"
+  ],
+  "actions": [
+    {
+      "name": "search_pages",
+      "description": "Find pages by title",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "read_page",
+      "description": "Read a page and its comments",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ]
+      }
+    },
+    {
+      "name": "comment_on_page",
+      "description": "Comment on a page or reply in a discussion",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "comment.created"
+  ]
+}

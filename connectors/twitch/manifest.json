@@ -1,0 +1,55 @@
+{
+  "id": "twitch",
+  "name": "Twitch",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read the chat of the Twitch channels you choose with its context, and post from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "twitch",
+    "scopes": [
+      {
+        "name": "user:read:chat",
+        "why": "read the chat of the channels you choose"
+      },
+      {
+        "name": "user:write:chat",
+        "why": "post the messages you approve"
+      }
+    ]
+  },
+  "reads": [
+    "Chat messages in the channels you choose, as they arrive"
+  ],
+  "actions": [
+    {
+      "name": "send_chat_message",
+      "description": "Post in a channel's chat",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}
