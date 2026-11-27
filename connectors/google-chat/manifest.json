@@ -28,18 +28,21 @@
   ],
   "actions": [
     {
-      "name": "search_messages",
-      "description": "Find messages by words, person or space",
+      "name": "list_messages",
+      "description": "List recent messages in a space, optionally only those containing some words",
       "writes": false,
       "input": {
         "type": "object",
         "properties": {
+          "space": {
+            "type": "string"
+          },
           "query": {
             "type": "string"
           }
         },
         "required": [
-          "query"
+          "space"
         ]
       }
     },

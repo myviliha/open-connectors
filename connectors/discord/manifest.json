@@ -1,0 +1,78 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read the channels your bot can see with their context, and post or reply in threads from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "token",
+    "provider": "discord",
+    "scopes": [
+      {
+        "name": "bot",
+        "why": "join the servers you add it to"
+      },
+      {
+        "name": "Read Message History",
+        "why": "read the channels it is allowed in"
+      },
+      {
+        "name": "Send Messages",
+        "why": "post a reply you approved"
+      }
+    ]
+  },
+  "reads": [
+    "Messages in the channels the bot is allowed in (read live)"
+  ],
+  "actions": [
+    {
+      "name": "read_channel_messages",
+      "description": "Read recent messages in a channel",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Post in a channel or a thread",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}

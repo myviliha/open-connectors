@@ -26,19 +26,9 @@
     ]
   },
   "reads": [
-    "Messages sent to and from your business number"
+    "Messages sent to your business number, as they arrive (the WhatsApp Cloud API keeps no history to read back)"
   ],
   "actions": [
-    {
-      "name": "list_conversations",
-      "description": "List recent conversations of the business number",
-      "writes": false,
-      "input": {
-        "type": "object",
-        "properties": {},
-        "required": []
-      }
-    },
     {
       "name": "send_message",
       "description": "Answer a conversation",

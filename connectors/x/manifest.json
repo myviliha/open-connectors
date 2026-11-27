@@ -1,0 +1,119 @@
+{
+  "id": "x",
+  "name": "X",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-410",
+  "description": "Read mentions and direct messages with their context, and reply or send from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "x",
+    "scopes": [
+      {
+        "name": "tweet.read",
+        "why": "read the posts that mention you"
+      },
+      {
+        "name": "users.read",
+        "why": "know who wrote them"
+      },
+      {
+        "name": "tweet.write",
+        "why": "post a reply you approved"
+      },
+      {
+        "name": "dm.read",
+        "why": "read your direct messages"
+      },
+      {
+        "name": "dm.write",
+        "why": "send a direct message you approved"
+      }
+    ]
+  },
+  "reads": [
+    "Posts that mention you and your direct messages (read live)"
+  ],
+  "actions": [
+    {
+      "name": "search_mentions",
+      "description": "Find recent posts that mention you",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "read_direct_messages",
+      "description": "Read a direct message conversation",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "with": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "with"
+        ]
+      }
+    },
+    {
+      "name": "reply_to_post",
+      "description": "Reply to a post",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "post": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "post",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    },
+    {
+      "name": "send_direct_message",
+      "description": "Send a direct message",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "mention.received",
+    "dm.received"
+  ]
+}
