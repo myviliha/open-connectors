@@ -1,0 +1,71 @@
+{
+  "id": "google-chat",
+  "name": "Google Chat",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-393",
+  "description": "Read spaces and messages with their context, and post from ODIN after you approve.",
+  "sections": [
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "google",
+    "scopes": [
+      {
+        "name": "https://www.googleapis.com/auth/chat.messages.readonly",
+        "why": "read messages in your spaces"
+      },
+      {
+        "name": "https://www.googleapis.com/auth/chat.messages.create",
+        "why": "post a message you approved"
+      }
+    ]
+  },
+  "reads": [
+    "Messages in the spaces you are in (read live)"
+  ],
+  "actions": [
+    {
+      "name": "search_messages",
+      "description": "Find messages by words, person or space",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Post in a space",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "space": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "space",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}

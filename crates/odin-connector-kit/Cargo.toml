@@ -1,0 +1,15 @@
+[package]
+name = "odin-connector-kit"
+version = "0.1.0"
+description = "Build ODIN connectors: the manifest and its rules, and webhook signature checks"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+base64.workspace = true

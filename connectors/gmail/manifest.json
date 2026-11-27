@@ -1,0 +1,115 @@
+{
+  "id": "gmail",
+  "name": "Gmail",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-393",
+  "description": "Read your Gmail with each email's context, and reply or send from ODIN after you approve.",
+  "sections": [
+    "popular",
+    "new",
+    "email"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "google",
+    "scopes": [
+      {
+        "name": "https://www.googleapis.com/auth/gmail.readonly",
+        "why": "read the messages you ask about"
+      },
+      {
+        "name": "https://www.googleapis.com/auth/gmail.send",
+        "why": "send a reply you approved"
+      }
+    ]
+  },
+  "reads": [
+    "Messages and threads in your mailbox (only when you ask, read live)",
+    "Sender, recipients, subject and date"
+  ],
+  "actions": [
+    {
+      "name": "search_mail",
+      "description": "Find messages by sender, subject, words or date",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "read_message",
+      "description": "Read one message and its thread",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "send_reply",
+      "description": "Reply to a message",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    },
+    {
+      "name": "send_mail",
+      "description": "Send a new email",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "array"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "mail.received"
+  ]
+}

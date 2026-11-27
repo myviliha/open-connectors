@@ -1,0 +1,76 @@
+{
+  "id": "teams",
+  "name": "Microsoft Teams",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-392",
+  "description": "Read chats and channel messages with their context, and post from ODIN after you approve.",
+  "sections": [
+    "new",
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "microsoft",
+    "scopes": [
+      {
+        "name": "Chat.Read",
+        "why": "read your chats"
+      },
+      {
+        "name": "ChannelMessage.Read.All",
+        "why": "read channel messages (needs your tenant administrator's consent)"
+      },
+      {
+        "name": "ChatMessage.Send",
+        "why": "post a message you approved"
+      }
+    ]
+  },
+  "reads": [
+    "Your chats and the channels you are in (read live)"
+  ],
+  "actions": [
+    {
+      "name": "search_messages",
+      "description": "Find messages by words, person or channel",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Post in a chat or channel",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "chat": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chat",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}

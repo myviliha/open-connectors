@@ -1,0 +1,76 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-395",
+  "description": "Read channels and messages with their context, and reply from ODIN after you approve.",
+  "sections": [
+    "popular",
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "oauth",
+    "provider": "slack",
+    "scopes": [
+      {
+        "name": "search:read",
+        "why": "find the messages you ask about"
+      },
+      {
+        "name": "channels:history",
+        "why": "read the channels you are in"
+      },
+      {
+        "name": "chat:write",
+        "why": "post a reply you approved"
+      }
+    ]
+  },
+  "reads": [
+    "Messages in the channels and conversations you can see (read live)"
+  ],
+  "actions": [
+    {
+      "name": "search_messages",
+      "description": "Find messages by words, person or channel",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Reply in a channel or thread",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "whatsapp-business",
+  "name": "WhatsApp Business",
+  "publisher": "ODIN (official)",
+  "version": "0.1.0",
+  "status": "coming",
+  "ticket": "ODIN-396",
+  "description": "Read and answer the conversations of your company's WhatsApp business number with their context, from ODIN after you approve. Staff's personal chats and groups are out of reach of WhatsApp's business platform.",
+  "sections": [
+    "popular",
+    "new",
+    "chat"
+  ],
+  "sign_in": {
+    "kind": "token",
+    "provider": "meta",
+    "scopes": [
+      {
+        "name": "whatsapp_business_messaging",
+        "why": "read and answer messages to your business number"
+      },
+      {
+        "name": "whatsapp_business_management",
+        "why": "know which business numbers the company has"
+      }
+    ]
+  },
+  "reads": [
+    "Messages sent to and from your business number"
+  ],
+  "actions": [
+    {
+      "name": "list_conversations",
+      "description": "List recent conversations of the business number",
+      "writes": false,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Answer a conversation",
+      "writes": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "body"
+        ]
+      },
+      "approval": "ask"
+    }
+  ],
+  "events": [
+    "chat.message"
+  ]
+}
