@@ -101,6 +101,21 @@ let genuine = webhook::slack(signing_secret, timestamp, body, signature, now, 30
 Signature checks for Slack, Discord (Ed25519), Telegram, Twilio, Twitch, X (with its CRC challenge), Linear, GitHub, GitLab,
 Notion, Meta (WhatsApp, Messenger, Instagram) and [Standard Webhooks](https://www.standardwebhooks.com) are built in and tested.
 
+## Use the actions from Rust
+
+`odin-connectors` runs each connector's actions against its provider with the person's own token (no storage, no credentials
+kept). Slack, Microsoft Teams, Gmail, Google Chat and WhatsApp Business are wired; the others follow.
+
+```rust
+use odin_connectors::{run, Ctx};
+
+let ctx = Ctx::new(person_token);
+let found = run(&ctx, "gmail", "search_mail", &serde_json::json!({ "query": "from:bank" })).await?;
+```
+
+Every action is tested against a local mock of its provider: the exact request it sends and how it reads the answer,
+refusals included.
+
 ## Build a connector in an afternoon
 
 ```bash
