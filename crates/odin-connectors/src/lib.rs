@@ -14,11 +14,21 @@
 use serde_json::Value;
 use std::collections::HashMap;
 
+pub mod discord;
+pub mod github;
+pub mod gitlab;
 pub mod gmail;
 pub mod google_chat;
+pub mod linear;
+pub mod meta;
+pub mod notion;
 pub mod slack;
 pub mod teams;
+pub mod telegram;
+pub mod twilio;
+pub mod twitch;
 pub mod whatsapp;
+pub mod x;
 
 /// The connectors this crate runs, and their actions; a test checks it against every manifest.
 pub const IMPLEMENTED: &[(&str, &[&str])] = &[
@@ -27,6 +37,17 @@ pub const IMPLEMENTED: &[(&str, &[&str])] = &[
     ("gmail", &["search_mail", "read_message", "send_reply", "send_mail"]),
     ("google-chat", &["list_messages", "post_message"]),
     ("whatsapp-business", &["send_message"]),
+    ("github", &["list_pull_requests", "read_pull_request", "comment_on_pull_request", "comment_on_issue"]),
+    ("gitlab", &["list_merge_requests", "read_merge_request", "comment_on_merge_request", "comment_on_issue"]),
+    ("linear", &["search_issues", "read_issue", "comment_on_issue"]),
+    ("notion", &["search_pages", "read_page", "comment_on_page"]),
+    ("discord", &["read_channel_messages", "send_message"]),
+    ("telegram", &["send_message", "reply_to_message"]),
+    ("x", &["search_mentions", "read_direct_messages", "reply_to_post", "send_direct_message"]),
+    ("messenger", &["list_conversations", "send_message"]),
+    ("instagram", &["list_conversations", "send_message"]),
+    ("twilio", &["list_messages", "send_sms"]),
+    ("twitch", &["send_chat_message"]),
 ];
 
 /// What one call needs: the person's credential, an HTTP client, and the connector's settings (such as WhatsApp's phone number
@@ -100,6 +121,17 @@ pub async fn run(ctx: &Ctx, connector: &str, action: &str, input: &Value) -> Res
         "gmail" => gmail::run(ctx, action, input).await,
         "google-chat" => google_chat::run(ctx, action, input).await,
         "whatsapp-business" => whatsapp::run(ctx, action, input).await,
+        "github" => github::run(ctx, action, input).await,
+        "gitlab" => gitlab::run(ctx, action, input).await,
+        "linear" => linear::run(ctx, action, input).await,
+        "notion" => notion::run(ctx, action, input).await,
+        "discord" => discord::run(ctx, action, input).await,
+        "telegram" => telegram::run(ctx, action, input).await,
+        "x" => x::run(ctx, action, input).await,
+        "messenger" => meta::run(ctx, meta::Surface::Messenger, action, input).await,
+        "instagram" => meta::run(ctx, meta::Surface::Instagram, action, input).await,
+        "twilio" => twilio::run(ctx, action, input).await,
+        "twitch" => twitch::run(ctx, action, input).await,
         other => Err(Error::Unknown(format!("the connector {other} has no actions here yet"))),
     }
 }
@@ -110,6 +142,14 @@ pub(crate) fn text<'a>(input: &'a Value, key: &str) -> Result<&'a str, Error> {
 
 pub(crate) fn optional<'a>(input: &'a Value, key: &str) -> Option<&'a str> {
     input.get(key).and_then(Value::as_str).map(str::trim).filter(|v| !v.is_empty())
+}
+
+pub(crate) fn number(input: &Value, key: &str) -> Result<u64, Error> {
+    input
+        .get(key)
+        .and_then(|v| v.as_u64().or_else(|| v.as_str().and_then(|s| s.trim().trim_start_matches('#').parse().ok())))
+        .filter(|n| *n > 0)
+        .ok_or_else(|| Error::Input(format!("{key} is a positive number")))
 }
 
 pub(crate) fn unknown(connector: &str, action: &str) -> Error {
@@ -127,6 +167,7 @@ pub(crate) async fn json_of(req: reqwest::RequestBuilder) -> Result<Value, Error
             .or_else(|| body.get("error_description"))
             .or_else(|| body.get("error"))
             .or_else(|| body.get("message"))
+            .or_else(|| body.get("description"))
             .map(|m| m.as_str().map(str::to_string).unwrap_or_else(|| m.to_string()))
             .unwrap_or_default();
         return Err(Error::Provider { status: status.as_u16(), message });

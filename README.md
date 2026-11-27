@@ -104,7 +104,7 @@ Notion, Meta (WhatsApp, Messenger, Instagram) and [Standard Webhooks](https://ww
 ## Use the actions from Rust
 
 `odin-connectors` runs each connector's actions against its provider with the person's own token (no storage, no credentials
-kept). Slack, Microsoft Teams, Gmail, Google Chat and WhatsApp Business are wired; the others follow.
+kept). All sixteen connectors are wired, every action in their manifests.
 
 ```rust
 use odin_connectors::{run, Ctx};
