@@ -12,12 +12,10 @@
 Slack, Microsoft Teams, Gmail, Google Chat, WhatsApp Business, and the next one is yours.
 Written in Rust. Speaks the [Model Context Protocol](https://modelcontextprotocol.io). Works with Claude, ChatGPT, Codex, Cursor and any MCP client.
 
-[![CI](https://github.com/myviliha/open-connectors/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/myviliha/open-connectors/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg)](https://www.rust-lang.org)
 [![MCP](https://img.shields.io/badge/protocol-MCP-black.svg)](https://modelcontextprotocol.io)
-[![GitHub stars](https://img.shields.io/github/stars/myviliha/open-connectors?style=social)](https://github.com/myviliha/open-connectors/stargazers)
 
 **[Documentation](https://viliha.com/connectors)** · **[Connectors](#connectors)** · **[Build one in an afternoon](#build-a-connector-in-an-afternoon)** · **[Wanted](#wanted-pick-one)** · **[Contribute](#contribute)**
 
@@ -151,9 +149,7 @@ Found a security issue? Please don't open a public issue. See [SECURITY.md](SECU
 
 Thank you to everyone who builds this.
 
-<a href="https://github.com/myviliha/open-connectors/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=myviliha/open-connectors" alt="Contributors to ODIN Open Connectors" />
-</a>
+Every merged pull request keeps its author's name, and every community connector carries its builder's name. Be the first: [pick one](#wanted-pick-one).
 
 ## FAQ
 
