@@ -101,6 +101,30 @@ let genuine = webhook::slack(signing_secret, timestamp, body, signature, now, 30
 Signature checks for Slack, Discord (Ed25519), Telegram, Twilio, Twitch, X (with its CRC challenge), Linear, GitHub, GitLab,
 Notion, Meta (WhatsApp, Messenger, Instagram) and [Standard Webhooks](https://www.standardwebhooks.com) are built in and tested.
 
+## Use a connector in your MCP client
+
+Each connector runs as an MCP server over stdio. Build once, then point your client at it with the person's own token:
+
+```bash
+cargo build --release -p odin-connectors-mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "slack": {
+      "command": "/path/to/open-connectors/target/release/odin-connectors-mcp",
+      "args": ["slack"],
+      "env": { "ODIN_CONNECTOR_TOKEN": "xoxp-your-own-token" }
+    }
+  }
+}
+```
+
+Settings a connector needs go in `ODIN_CONNECTOR_SETTING_<NAME>` (WhatsApp: `PHONE_NUMBER_ID`; GitLab: `HOST`; Twilio:
+`ACCOUNT_SID` and `PHONE_NUMBER`; Twitch: `CLIENT_ID`). Tools that send or change something ask you to confirm in your client
+before they run; a client that cannot ask gets a refusal, never a silent action.
+
 ## Use the actions from Rust
 
 `odin-connectors` runs each connector's actions against its provider with the person's own token (no storage, no credentials
