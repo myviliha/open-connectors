@@ -3,6 +3,7 @@ name = "odin-connector-kit"
 version = "0.1.0"
 description = "Build ODIN connectors: the manifest and its rules, and webhook signature checks"
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage.workspace = true

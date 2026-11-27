@@ -1,0 +1,13 @@
+{
+  "name": "protected branches (written only by the GitLab mirror)",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["refs/heads/develop", "refs/heads/staging", "refs/heads/main"], "exclude": [] } },
+  "bypass_actors": [{ "actor_id": null, "actor_type": "DeployKey", "bypass_mode": "always" }],
+  "rules": [
+    { "type": "creation" },
+    { "type": "update" },
+    { "type": "deletion" },
+    { "type": "non_fast_forward" }
+  ]
+}

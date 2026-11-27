@@ -3,7 +3,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 /// The directory sections a connector may sit in.
-pub const SECTIONS: &[&str] = &["popular", "new", "code", "tracking", "documents", "email", "chat", "calendar", "files", "crm", "cloud", "logistics", "finance", "real-estate"];
+pub const SECTIONS: &[&str] =
+    &["popular", "new", "code", "tracking", "documents", "email", "chat", "calendar", "files", "crm", "cloud", "logistics", "finance", "real-estate"];
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Scope {
@@ -93,7 +94,7 @@ pub fn problems(m: &Manifest) -> Vec<String> {
     }
     match m.sign_in.kind.as_str() {
         "oauth" | "token" => {
-            if m.sign_in.provider.as_deref().map_or(true, |p| p.trim().is_empty()) {
+            if m.sign_in.provider.as_deref().is_none_or(|p| p.trim().is_empty()) {
                 say("a sign-in names its provider".into());
             }
             if m.sign_in.scopes.is_empty() {

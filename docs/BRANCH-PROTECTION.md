@@ -12,15 +12,17 @@ contributors fork and open pull requests on. These rules keep the two the same a
 | Merge requests | Pipelines must succeed; all threads resolved; at least **1 approval** from a code owner (CODEOWNERS); the author cannot approve |
 | Merge method | **Merge commit** (no squash, no fast-forward rebase), so an imported pull request keeps its commit ids |
 | Push rules | reject unsigned-off commits on protected branches is not available on GitLab Free: the import script checks the DCO instead |
-| Repository mirroring | push mirror to GitHub, **mirror only protected branches**, with a dedicated bot token (`odin-mirror-bot`), keep divergent refs **off** |
+| Repository mirroring | push mirror to GitHub over SSH (`git@github.com:myviliha/open-connectors.git`), **mirror only protected branches** plus tags, keep divergent refs **off**; GitLab shows the mirror's public key, added on GitHub as a **deploy key with write access** (no bot account or personal token) |
 
 ## GitHub (a ruleset on `develop`, `staging`, `main`)
 
+Both rulesets are files: import `.github/rulesets/protected-branches.json` and `.github/rulesets/release-tags.json` (Settings, Rules, Rulesets, Import a ruleset).
+
 | Rule | Value |
 |---|---|
-| Restrict updates | on, bypass list: **the mirror bot only** (`odin-mirror-bot`), so nobody merges a pull request on GitHub (the mirror would overwrite it) |
+| Restrict updates | on, bypass list: **deploy keys only** (the mirror's key), so nobody merges a pull request on GitHub (the mirror would overwrite it) |
 | Restrict deletions | on |
-| Block force pushes | on (the mirror bot pushes fast-forward only) |
+| Block force pushes | on (the mirror pushes fast-forward only) |
 | Require a pull request before merging | not used: merges happen on GitLab |
 | Repository settings | default branch `develop`; Issues on; Discussions on; **Private vulnerability reporting on**; Wiki off; Projects off |
 | Actions | disabled for forks' pull requests by default ("Require approval for all outside collaborators"), so a fork's code never runs with secrets |

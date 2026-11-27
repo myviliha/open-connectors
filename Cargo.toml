@@ -4,6 +4,7 @@ members = ["crates/*"]
 
 [workspace.package]
 edition = "2021"
+rust-version = "1.87"
 license = "Apache-2.0"
 repository = "https://github.com/myviliha/open-connectors"
 homepage = "https://viliha.com/connectors"

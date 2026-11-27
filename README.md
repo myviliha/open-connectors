@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-white.svg">
+  <img src="brand/logo-black.svg" alt="ODIN Open Connectors" width="520">
+</picture>
+
 # ODIN Open Connectors
 
 ### Open-source MCP connectors that let AI agents work in every tool your company uses, safely.
@@ -7,6 +12,7 @@
 Slack, Microsoft Teams, Gmail, Google Chat, WhatsApp Business, and the next one is yours.
 Written in Rust. Speaks the [Model Context Protocol](https://modelcontextprotocol.io). Works with Claude, ChatGPT, Codex, Cursor and any MCP client.
 
+[![CI](https://github.com/myviliha/open-connectors/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/myviliha/open-connectors/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg)](https://www.rust-lang.org)
