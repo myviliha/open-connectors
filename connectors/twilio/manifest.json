@@ -2,9 +2,8 @@
   "id": "twilio",
   "name": "Twilio SMS",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read and answer the SMS and MMS of your Twilio number with their context, from ODIN after you approve.",
   "sections": [
     "chat"

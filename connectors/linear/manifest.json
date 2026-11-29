@@ -2,9 +2,8 @@
   "id": "linear",
   "name": "Linear",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read Linear issues and their comment threads with context, and comment from ODIN after you approve.",
   "sections": [
     "tracking"

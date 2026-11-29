@@ -47,22 +47,22 @@ Anywhere else, you still get honest, minimal, auditable connectors.
 
 | Connector | Reads | Acts (after the person approves) | Status |
 |---|---|---|---|
-| [Slack](https://viliha.com/connectors/slack/) | messages in the channels and conversations you can see (read live) | post message | in progress |
-| [Microsoft Teams](https://viliha.com/connectors/teams/) | your chats and the channels you are in (read live) | post message | in progress |
-| [Gmail](https://viliha.com/connectors/gmail/) | messages and threads in your mailbox (only when you ask, read live) | send reply, send mail | in progress |
-| [Google Chat](https://viliha.com/connectors/google-chat/) | messages in the spaces you are in (read live) | post message | in progress |
-| [WhatsApp Business](https://viliha.com/connectors/whatsapp-business/) | messages sent to and from your business number | send message | in progress |
-| [Discord](https://viliha.com/connectors/discord/) | messages in the channels the bot is allowed in (read live) | send message | in progress |
-| [Telegram](https://viliha.com/connectors/telegram/) | messages sent to your bot, as they arrive (Telegram keeps no history for bots) | send message, reply to message | in progress |
-| [GitHub](https://viliha.com/connectors/github/) | pull requests, issues and their comments in the repositories you choose (read live) | comment on pull request, comment on issue | in progress |
-| [GitLab](https://viliha.com/connectors/gitlab/) | merge requests, issues and their comments in the projects you reach (read live) | comment on merge request, comment on issue | in progress |
-| [Linear](https://viliha.com/connectors/linear/) | issues and their comments in the teams you reach (read live) | comment on issue | in progress |
-| [Notion](https://viliha.com/connectors/notion/) | pages and comments you share with the connection (read live) | comment on page | in progress |
-| [X](https://viliha.com/connectors/x/) | posts that mention you and your direct messages (read live) | reply to post, send direct message | in progress |
-| [Facebook Messenger](https://viliha.com/connectors/messenger/) | messages sent to and from your Facebook Page | send message | in progress |
-| [Instagram Direct](https://viliha.com/connectors/instagram/) | direct messages sent to and from your business account | send message | in progress |
-| [Twilio SMS](https://viliha.com/connectors/twilio/) | messages sent to and from your Twilio number | send sms | in progress |
-| [Twitch](https://viliha.com/connectors/twitch/) | chat messages in the channels you choose, as they arrive | send chat message | in progress |
+| [Slack](https://viliha.com/connectors/slack/) | messages in the channels and conversations you can see (read live) | post message | available, runs in ODIN |
+| [Microsoft Teams](https://viliha.com/connectors/teams/) | your chats and the channels you are in (read live) | post message | available, runs in ODIN |
+| [Gmail](https://viliha.com/connectors/gmail/) | messages and threads in your mailbox (only when you ask, read live) | send reply, send mail | available, runs in ODIN |
+| [Google Chat](https://viliha.com/connectors/google-chat/) | messages in the spaces you are in (read live) | post message | available, runs in ODIN |
+| [WhatsApp Business](https://viliha.com/connectors/whatsapp-business/) | messages sent to and from your business number | send message | available, runs in ODIN |
+| [Discord](https://viliha.com/connectors/discord/) | messages in the channels the bot is allowed in (read live) | send message | available, runs in ODIN |
+| [Telegram](https://viliha.com/connectors/telegram/) | messages sent to your bot, as they arrive (Telegram keeps no history for bots) | send message, reply to message | available, runs in ODIN |
+| [GitHub](https://viliha.com/connectors/github/) | pull requests, issues and their comments in the repositories you choose (read live) | comment on pull request, comment on issue | available, runs in ODIN |
+| [GitLab](https://viliha.com/connectors/gitlab/) | merge requests, issues and their comments in the projects you reach (read live) | comment on merge request, comment on issue | available, runs in ODIN |
+| [Linear](https://viliha.com/connectors/linear/) | issues and their comments in the teams you reach (read live) | comment on issue | available, runs in ODIN |
+| [Notion](https://viliha.com/connectors/notion/) | pages and comments you share with the connection (read live) | comment on page | available, runs in ODIN |
+| [X](https://viliha.com/connectors/x/) | posts that mention you and your direct messages (read live) | reply to post, send direct message | available, runs in ODIN |
+| [Facebook Messenger](https://viliha.com/connectors/messenger/) | messages sent to and from your Facebook Page | send message | available, runs in ODIN |
+| [Instagram Direct](https://viliha.com/connectors/instagram/) | direct messages sent to and from your business account | send message | available, runs in ODIN |
+| [Twilio SMS](https://viliha.com/connectors/twilio/) | messages sent to and from your Twilio number | send sms | available, runs in ODIN |
+| [Twitch](https://viliha.com/connectors/twitch/) | chat messages in the channels you choose, as they arrive | send chat message | available, runs in ODIN |
 
 Every connector has a `manifest.json` in [`connectors/`](connectors). Read one: it is the clearest description of what a
 connector can and cannot do.

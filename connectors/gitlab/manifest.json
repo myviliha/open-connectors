@@ -2,9 +2,8 @@
   "id": "gitlab",
   "name": "GitLab",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read merge requests and issues with their context, and comment from ODIN after you approve. Works with GitLab.com and your own GitLab.",
   "sections": [
     "code"
