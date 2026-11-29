@@ -2,9 +2,8 @@
   "id": "discord",
   "name": "Discord",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read the channels your bot can see with their context, and post or reply in threads from ODIN after you approve.",
   "sections": [
     "chat"

@@ -2,9 +2,8 @@
   "id": "telegram",
   "name": "Telegram",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Hear the messages people send your Telegram bot, with context, and reply from ODIN after you approve.",
   "sections": [
     "chat"

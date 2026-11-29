@@ -2,9 +2,8 @@
   "id": "google-chat",
   "name": "Google Chat",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-393",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read spaces and messages with their context, and post from ODIN after you approve.",
   "sections": [
     "chat"

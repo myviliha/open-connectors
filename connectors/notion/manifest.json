@@ -2,9 +2,8 @@
   "id": "notion",
   "name": "Notion",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read Notion pages and their comment discussions with context, and comment from ODIN after you approve.",
   "sections": [
     "documents"
