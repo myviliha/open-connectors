@@ -2,9 +2,8 @@
   "id": "messenger",
   "name": "Facebook Messenger",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read and answer the messages sent to your Facebook Page with their context, from ODIN after you approve.",
   "sections": [
     "chat"
