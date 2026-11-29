@@ -25,6 +25,10 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      # The RustCrypto crates share the digest traits: a new generation (hmac 0.13 with sha2 0.11 and sha1 0.11) only builds when they
+      # move together, so they arrive as one pull request, majors included (ODIN-439).
+      rustcrypto:
+        patterns: ["hmac", "sha1", "sha2", "digest", "crypto-common", "subtle"]
       cargo-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
