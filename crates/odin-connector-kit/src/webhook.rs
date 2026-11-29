@@ -3,7 +3,7 @@
 //! the same `X-Hub-Signature-256` scheme GitHub uses (`adapter-shared/src/meta.ts`), Standard Webhooks for GitLab
 //! (`adapter-gitlab/src/index.ts`), Notion (`adapter-notion/src/utils.ts`), Discord, Twilio, Twitch, X, Linear and Telegram.
 use base64::Engine;
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
 
 type HmacSha256 = Hmac<Sha256>;
