@@ -2,9 +2,8 @@
   "id": "instagram",
   "name": "Instagram Direct",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read and answer your Instagram business account's direct messages with their context, from ODIN after you approve.",
   "sections": [
     "chat"

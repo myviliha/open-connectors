@@ -2,9 +2,8 @@
   "id": "x",
   "name": "X",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-410",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read mentions and direct messages with their context, and reply or send from ODIN after you approve.",
   "sections": [
     "chat"

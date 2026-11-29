@@ -2,9 +2,8 @@
   "id": "slack",
   "name": "Slack",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-395",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read channels and messages with their context, and reply from ODIN after you approve.",
   "sections": [
     "popular",

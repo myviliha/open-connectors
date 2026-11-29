@@ -2,9 +2,8 @@
   "id": "whatsapp-business",
   "name": "WhatsApp Business",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-396",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read and answer the conversations of your company's WhatsApp business number with their context, from ODIN after you approve. Staff's personal chats and groups are out of reach of WhatsApp's business platform.",
   "sections": [
     "popular",

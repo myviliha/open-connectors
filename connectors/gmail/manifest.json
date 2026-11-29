@@ -2,9 +2,8 @@
   "id": "gmail",
   "name": "Gmail",
   "publisher": "ODIN (official)",
-  "version": "0.1.0",
-  "status": "coming",
-  "ticket": "ODIN-393",
+  "version": "1.0.0",
+  "status": "available",
   "description": "Read your Gmail with each email's context, and reply or send from ODIN after you approve.",
   "sections": [
     "popular",
