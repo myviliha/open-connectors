@@ -9,7 +9,7 @@ repository.workspace = true
 homepage.workspace = true
 
 [dependencies]
-odin-connectors = { path = "../odin-connectors" }
+odin-connectors = { version = "0.1.0", path = "../odin-connectors" }
 serde_json.workspace = true
 rmcp = { version = "=3.12.0", features = ["server", "transport-io", "elicitation"] }
 schemars = "1"
