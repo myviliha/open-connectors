@@ -38,8 +38,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 1.87 is the declared rust-version (Cargo.toml); stable catches breakage early.
-        rust: ["1.87", stable]
+        # 1.88 is the declared rust-version (sha2 0.11 needs it) (Cargo.toml); stable catches breakage early.
+        rust: ["1.88", stable]
         os: [ubuntu-latest]
         include:
           - rust: stable
