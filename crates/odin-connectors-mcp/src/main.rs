@@ -165,6 +165,8 @@ fn settings_from_env() -> Vec<(String, String)> {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // The connector's name, looked up in names(); args[0] is never read, so Semgrep's argv[0] rule does not apply.
+    // nosemgrep: rust.lang.security.args.args
     let id = std::env::args().nth(1).ok_or_else(|| format!("usage: odin-connectors-mcp <connector>; one of: {}", names()))?;
     let token = std::env::var("ODIN_CONNECTOR_TOKEN").map_err(|_| "set ODIN_CONNECTOR_TOKEN to the person's credential for this connector")?;
     let host_approves = std::env::var("ODIN_CONNECTORS_HOST_APPROVES").is_ok_and(|v| v == "1");

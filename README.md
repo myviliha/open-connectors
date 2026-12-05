@@ -5,8 +5,6 @@
   <img src="brand/logo-black.svg" alt="ODIN Open Connectors" width="520">
 </picture>
 
-# ODIN Open Connectors
-
 ### Open-source MCP connectors that let AI agents work in every tool your company uses, safely.
 
 Slack, Microsoft Teams, Gmail, Google Chat, WhatsApp, Discord, Telegram, GitHub, GitLab, Linear, Notion, X, Messenger, Instagram, Twilio, Twitch, and the next one is yours.
